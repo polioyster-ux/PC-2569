@@ -1,0 +1,16 @@
+1 vertices reached, cumulative: 1 diagrams 3 assignments
+2 vertices reached, cumulative: 3 diagrams 21 assignments
+3 vertices reached, cumulative: 7 diagrams 129 assignments
+4 vertices reached, cumulative: 15 diagrams 777 assignments
+5 vertices reached, cumulative: 31 diagrams 4665 assignments
+6 vertices reached, cumulative: 63 diagrams 27993 assignments
+7 vertices reached, cumulative: 127 diagrams 167961 assignments
+8 vertices reached, cumulative: 255 diagrams 1007769 assignments
+9 vertices reached, cumulative: 511 diagrams 6046617 assignments
+{
+  all: 6046617,
+  endpoint: 174762,
+  checked: 45531417,
+  checkedEnd: 1243987
+}
+PASS: coefficient identities and vertex-by-vertex pivotality

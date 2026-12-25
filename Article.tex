@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Prb}{\mathbb P_p}
+\hypersetup{pdftitle={A Complete Classification of Fragility Sets for Plane Mirror Graphs},pdfauthor={Nataliya Polikarpova}}
+\title{A Complete Classification of Fragility Sets\\for Plane Mirror Graphs}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the symmetric mirror model, each of two possible mirrors has probability $p$ and a crossing has probability $1-2p$. A graph is fragile at $p$ if a fixed edge has positive probability of lying on an infinite trajectory and, conditional on this event, infinitely many individual changes can make the trajectory finite. We prove that the sets of such parameters are exactly the intersections of an $F_\sigma$ set and a $G_\delta$ set in $(0,1/2]$. Finite exploration gives necessity on every admissible plane graph. For sufficiency we construct chains of finite tangles using rows of at most two lengths per block. In particular, one graph is fragile precisely at rational parameters, and another is fragile throughout $(0,1/2]$.
+\end{abstract}
+
+\section{The mirror model and the classification}
+Let $M$ be a connected 4-regular multigraph embedded in the plane so that every compact set meets only finitely many edges. At each vertex, independently choose each of the two pairings of adjacent half-edges with probability $p$ or pair opposite half-edges with probability $1-2p$, where $p\in\D=(0,1/2]$. Following the pairs partitions the edges into trajectories. For an edge $e$ let $I_e$ be the event that its trajectory is infinite. On $I_e$ a vertex is \emph{pivotal} if changing its pairing to another one of positive probability makes this trajectory finite.
+
+The graph is \emph{$p$-fragile} if $\Prb(I_e)>0$ and, conditionally on $I_e$, almost surely there are infinitely many pivotal vertices. By Zerner \cite[Proposition 12]{Z}, this condition is independent of the choice of $e$. Write $\mathcal F(M)$ for the set of all such $p$.
+
+\begin{theorem}\label{main}
+A set $S\subseteq\D$ equals $\mathcal F(M)$ for some graph as above if and only if $S=F\cap G$, where $F$ is a countable union of relatively closed sets in $\D$ and $G$ is a countable intersection of relatively open sets in $\D$. Every such $S$ can be realized by a chain of finite tangles. Each tangle can be a stack of rows of at most two different lengths.
+\end{theorem}
+
+Zerner \cite[p.~10]{Z} asked whether a single graph could be fragile at two different parameters. This question is Physics Commons PC-2569 \cite{PC,Commons}. Pei \cite{Pei,Issue} answered it affirmatively. His Theorems 1.2, 1.4 and 1.5 give, among other examples, $(0,1/2)$, the pair $\{3/10,1/2\}$ and every pair in the open interval. His Proposition 8.3 proves the necessary condition for chains and discusses trees of tangles.
+
+Theorem~\ref{main} answers the classification question in \cite[Remarks 8.4--8.5]{Pei} for both chains and general graphs in this model. It yields every pair $\{x,1/2\}$ with $0<x<1/2$. It also separates the roles of the two factors. Taking $F=\mathbb Q\cap\D$ and $G=\D$ realizes exactly the rational parameters. Taking $F=\D$ and $G=\D\setminus\mathbb Q$ realizes exactly the irrational ones. In each example the graph is fixed and the probability statement applies separately at each $p$.
+
+\section{Necessity for arbitrary plane graphs}
+Fix an edge $e$ once and for all. We give two proofs. The first counts common vertices of two finite paths. The second tests changes of a single pairing directly.
+
+\subsection{Finite exploration}
+From the two ends of $e$, follow the two continuations away from $e$ using the specified half-edge pairings. In a finite cycle continue periodically. Let $A_n$ be the event that the first continuation has not traversed $e$ again during its first $n$ steps. Let $C_{n,k}$ mean that the two prefixes of length $n$, including their starting vertices, have at most $k$ distinct vertices in common. For $k\ge0$,
+\[
+ A_n\downarrow I_e,\qquad A_n\cap C_{n,k}\downarrow
+ B_k:=I_e\cap\{\text{at most $k$ distinct common vertices of the two halves}\}.
+\]
+Indeed, after splitting each vertex into its two prescribed pairs, a trajectory is a cycle or a doubly infinite path. A finite cycle returns to $e$. On an infinite trajectory any $k+1$ common vertices occur in two sufficiently long prefixes.
+
+Both finite events depend only on choices in a finite graph ball. Their probabilities are polynomials in $p$, including at $1/2$. Consequently $u(p)=\Prb(I_e)$ and $b_k(p)=\Prb(B_k)$ are upper semicontinuous as decreasing limits of continuous functions. By \cite[Lemma 11]{Z}, on $I_e$ the common vertices are precisely the pivotal vertices almost surely. This includes $p=1/2$, when the countable vertex set has no crossing almost surely and the planar part of that lemma applies. Since the event of finitely many meetings is $\bigcup_{k\ge0}B_k$ on $I_e$, we obtain
+\[
+ \mathcal F(M)=\left(\bigcup_{r\ge1}\{p:u(p)\ge 1/r\}\right)
+ \ \cap\
+ \left(\bigcap_{k\ge0}\bigcap_{r\ge1}\{p:b_k(p)<1/r\}\right).
+\]
+The first factor is a countable union of closed sets and the second a countable intersection of open sets, all relative to $\D$. This proves necessity. \hfill$\square$
+
+\subsection{Allowed replacements}
+One can bypass the identification of meetings with pivots. For each $n$ inspect all vertices within graph distance $n$ of either endpoint of $e$. For each inspected vertex separately, try each replacement of positive probability and test whether the modified trajectory returns to $e$ within $n$ steps. Count each vertex at most once. Let $D_{n,k}(p)$ be the event that $A_n$ holds and this count is at most $k$.
+
+For fixed $p$ these events decrease with $n$. On $I_e$ every pivotal vertex has a finite witness, namely the finite cycle after its replacement. Thus the limit event is $I_e$ with at most $k$ pivotal vertices. The tests use only finitely many coordinates. For $p<1/2$ the allowed replacements are constant, so $\Prb(D_{n,k}(p))$ is polynomial there. At $1/2$ removing the crossing as an allowed replacement can only decrease the count. The endpoint probability is therefore at least the limiting value of that polynomial, evaluated with the same finite test allowing all three replacements. This is precisely upper semicontinuity at the endpoint.
+
+The decreasing limit is again upper semicontinuous. Substituting these limiting probabilities for $b_k$ in the formula for $\mathcal F(M)$ gives the same conclusion directly from pivotality. \hfill$\square$
+
+\clearpage
+\section{Two series for a chain}
+A tangle is a connected finite plane diagram in a disc, with four exits in cyclic order NW, NE, SE, SW and all internal vertices of degree four. Its two exit strands induce a pairing. Denote by $H$ the two horizontal pairs, by $V$ the two vertical pairs and by $X$ the diagonal pairs. For a tangle $T$ let
+\[
+ v_T=\Prb(V),\qquad
+ m_T=\Prb(\text{pattern is $H$ or $X$ and the two strands share a vertex}).
+\]
+Arrange tangles $T_i$ from left to right, joining corresponding east and west exits of neighbours. Close the first two west exits with an edge $e$. Discs of radius $1/3$ centred at $(i,0)$ and disjoint connecting arcs give a connected plane 4-regular multigraph with only finitely many edges meeting each compact set. Choose piecewise linear drawings. Colour faces by the parity of the number of transverse intersections along a path in general position from a reference face, counting repeated crossings of an edge with multiplicity. A simple closed path has even intersection count by the even degree sum inside it. Splitting a general closed path at its self-intersections proves path independence. The colours alternate at each vertex.
+
+The chain criterion of Pei \cite[Lemma 5.1]{Pei} is
+\begin{equation}\label{criterion}
+ v_{T_i}<1\ \text{for all }i,\qquad
+ \sum_i v_{T_i}<\infty,\qquad \sum_i m_{T_i}=\infty .
+\end{equation}
+Indeed, the two halves from $e$ continue forever precisely when no block reflects them, with probability $\prod_i(1-v_{T_i})$. On this event the pivotal vertices are precisely the meetings of the two halves, by Zerner \cite[Lemma 11]{Z}, also at $p=1/2$. Each block is finite. The meeting events defining $m_{T_i}$ are independent before conditioning, so Borel--Cantelli gives the last test on the positive-probability survival event. This proves \eqref{criterion} using the one-edge criterion above.
+
+We will construct two families of blocks. The first makes the reflection series diverge outside $F$. The second makes the meeting series diverge on $G$ at a summable cost in reflections. A third family controls the endpoint $1/2$ independently.
+
+\subsection*{Rows and stacks}
+Figure~\ref{diagram} shows the local pairings and one example of a stack.
+A row of length $\ell$ is a horizontal chain of $\ell$ single vertices with its four outer exits free. Stack rows vertically by connecting each lower pair of exits to the upper pair of the next row, left to left and right to right. There are no identifications of vertices. Write $h_\ell$ for the probability of $H$ in a row. A $V$ vertex reflects the row. Otherwise the parity of the number of crossings distinguishes $H$ from $X$, giving
+\begin{equation}\label{row}
+ h_\ell(p)=\tfrac12\big[(1-p)^\ell+(3p-1)^\ell\big],\qquad h_1=p .
+\end{equation}
+In either transmitting pattern both strands visit every vertex of the row.
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(342,92)
+\linethickness{0.65pt}
+\put(6,64){\line(1,0){36}}\put(6,32){\line(1,0){36}}
+\put(68,32){\line(0,1){32}}\put(104,32){\line(0,1){32}}
+\put(130,30){\line(1,1){36}}\put(130,66){\line(1,-1){36}}
+\put(24,16){\makebox(0,0){$H$}}\put(86,16){\makebox(0,0){$V$}}
+\put(148,16){\makebox(0,0){$X$}}
+\put(24,82){\makebox(0,0){\small Horizontal}}
+\put(86,82){\makebox(0,0){\small Vertical}}
+\put(148,82){\makebox(0,0){\small Crossing}}
+\put(190,6){\line(0,1){81}}
+\put(249,87){\line(1,-1){13}}\put(275,87){\line(-1,-1){13}}
+\put(262,74){\circle*{4}}\put(262,56){\circle*{4}}
+\qbezier(262,74)(242,65)(262,56)
+\qbezier(262,74)(282,65)(262,56)
+\put(262,56){\line(-2,-1){36}}\put(262,56){\line(2,-1){36}}
+\multiput(226,38)(72,0){2}{\circle*{4}}
+\multiput(226,16)(72,0){2}{\circle*{4}}
+\qbezier(226,38)(262,48)(298,38)
+\qbezier(226,38)(262,28)(298,38)
+\qbezier(226,16)(262,26)(298,16)
+\qbezier(226,16)(262,6)(298,16)
+\put(226,38){\line(0,-1){22}}\put(298,38){\line(0,-1){22}}
+\put(226,16){\line(-1,-1){12}}\put(298,16){\line(1,-1){12}}
+\put(245,87){\makebox(0,0)[r]{\scriptsize NW}}\put(279,87){\makebox(0,0)[l]{\scriptsize NE}}
+\put(211,4){\makebox(0,0)[r]{\scriptsize SW}}\put(313,4){\makebox(0,0)[l]{\scriptsize SE}}
+\end{picture}
+\caption{Pairings at one vertex (left) and a stack with row lengths $(1,1,2,2)$ from top to bottom (right). Dots mark vertices. In the $X$ pattern the strands cross without switching.}
+\label{diagram}
+\end{figure}
+
+For a stack with row lengths $\ell_i$, write $u_i=h_{\ell_i}(p)$, and put $Q=\prod_i(1-u_i)$. Thus $Q$ is the probability of no $H$ row. If each length occurs an even number of times, then
+\begin{equation}\label{stack}
+ \tfrac12 Q\le v_T\le Q,\qquad
+ Q\sum_i\frac{u_i}{1-u_i}\le m_T
+ \le Q\left(1+\sum_i\frac{u_i}{1-u_i}\right).
+\end{equation}
+To see this, in the absence of $H$ rows the stack is $V$ precisely for even crossing parity among the row patterns. With $v_i,x_i$ the row probabilities of $V,X$, respectively, its probability is $(Q+\prod_i(v_i-x_i))/2$. The product is nonnegative by even multiplicities. If there are $H$ rows, the top strand turns across at the first one and the bottom strand at the last one. They meet exactly when these rows coincide. The probability of exactly one $H$ is the lower bound for $m_T$. If there is no $H$ row and the stack has pattern $X$, its two strands must meet since their endpoints alternate around the disc. Thus we also have the exact identity
+\begin{equation}\label{exact}
+ v_T+m_T=Q+\sum_i u_i\prod_{j\ne i}(1-u_j).
+\end{equation}
+At $p=1/2$ a transmitting stack with a meeting has a unique $H$ row. Changing any vertex of that row to $V$ reflects the stack, using only the two allowed mirror states. The argument is the mixed-row version of \cite[Lemmas 3.1--3.2]{Pei}. All our stacks have $v_T<1$ since $h_\ell>0$ for the lengths used.
+
+\section{Concentrating the two probabilities}
+Write $\I=(0,1/2)$. For a finite list $\mathcal B$ of stacks, repetitions allowed, let $V_{\mathcal B}$ and $M_{\mathcal B}$ be the sums of their $v_T$ and $m_T$. These sums count contributions to \eqref{criterion}.
+
+\begin{lemma}\label{local}
+Let $K$ be a nonempty compact interval in an open interval $U\subseteq\I$, and let $\epsilon>0$. For each of the following two specifications there exists a finite list $\mathcal B$ satisfying it.
+\begin{align*}
+ \text{(a)}\quad &V_{\mathcal B}\ge1\ \text{on }K,\qquad
+ V_{\mathcal B}+M_{\mathcal B}\le\epsilon\ \text{on }\D\setminus U;\\
+ \text{(b)}\quad &M_{\mathcal B}\ge1\ \text{on }K,\qquad
+ V_{\mathcal B}\le\epsilon\ \text{on }\D,\qquad
+ M_{\mathcal B}\le\epsilon\ \text{on }\D\setminus U .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Choose an even $L\ge2$ so large that $h_L'<0$ on $K$, where the prime denotes differentiation. Indeed,
+\[
+ 2h_L'/L=-(1-p)^{L-1}+3(3p-1)^{L-1},
+\]
+and $\max(0,3p-1)/(1-p)$ is uniformly less than one there. Since $L$ is even, $h_L$ is convex and $0<h_L(p)\le(1-p)^L<1$. Set $a(p)=\log(1-p)$, $b(p)=\log(1-h_L(p))$. We have $b'>0$ on $K$ and, throughout $\D$,
+\[
+ a''\le-1,\qquad b''=-\frac{h_L''}{1-h_L}-\left(\frac{h_L'}{1-h_L}\right)^2\le0.
+\] For $x\in K$ put
+\[
+ t_x=-a'(x)/b'(x)>0,\qquad f_x=a+t_x b.
+\]
+By continuity and compactness, $0<t_*:=\min_K t_x\le t_x\le\max_K t_x<\infty$. Since $f_x'(x)=0$ and $f_x''\le-1$, we have
+\[
+ f_x(p)-f_x(x)\le -(p-x)^2/2\qquad(p\in\D).
+\]
+On $K$ the reverse bound holds with $-C(p-x)^2$ for $C=\tfrac12\max_{x,p\in K}|f_x''(p)|<\infty$.
+
+Fix an integer $d\ge1$ such that $dt_*\ge1$. From now on take even $k\ge2d$. For each $x$ use $k$ single-vertex rows and $2\lceil kt_x/2\rceil$ rows of length $L$. Put $B_x=\exp(k f_x(x))$. The rounding adds $\eta\in[0,2)$ long rows to the real count $kt_x$, giving $\log Q(p)=kf_x(p)+\eta b(p)$. Since $b\le0$, with $c=\exp(-C+2\min_K b)>0$ we obtain
+\begin{align}
+ Q(p)&\le B_x e^{-k(p-x)^2/2} &&(p\in\D),\label{upper}\\
+ Q(p)&\ge c B_x &&(p\in K,\ |p-x|\le k^{-1/2}).\label{lower}
+\end{align}
+We also have $B_x\le(1-\min K)^k$. By \eqref{stack}, $m_T\ge k(\min K)Q$ on $K$. Near zero the odds $h_L/(1-h_L)$ are unbounded, so we estimate the one-row terms separately. Removing any one row leaves at least $k-d$ singletons and $(k-d)t_x$ long rows. Thus each product with one factor omitted is at most
+\[
+ e^{(k-d)f_x(p)}
+ \le C_2 B_x e^{-(k-d)(p-x)^2/2},
+\]
+where $C_2=\exp(-d\min_{x\in K}f_x(x))$. There are $O(k)$ rows. Since $k-d\ge k/2$, \eqref{exact} gives
+\begin{equation}\label{tails}
+ v_T(p)+m_T(p)\le C_3 k B_x e^{-k(p-x)^2/4}\qquad(p\in\D).
+\end{equation}
+
+Select $O(\sqrt{k})$ points $x$ of $K$ so each $p\in K$ lies within $k^{-1/2}$ of one. For (a) take $\lceil 2/(c B_x)\rceil$ copies of the corresponding stack at each point. For (b) take $\lceil 1/(c k(\min K)B_x)\rceil$ copies instead. The lower bounds follow from \eqref{stack} and \eqref{lower}. If $N_a,N_b$ denote the two copy counts, then
+\[
+ N_a B_x\le 2/c+1,\qquad N_b B_x\le 1/(ck\min K)+(1-\min K)^k.
+\]
+In both cases \eqref{tails} bounds the sum outside $U$ by $O(k^{3/2}e^{-k\delta^2/4})$, where $\delta=\operatorname{dist}(K,\D\setminus U)>0$. In (b), \eqref{upper} bounds the total reflection sum everywhere by
+\[
+ O(\sqrt{k})\left(\frac{1}{c k\min K}+(1-\min K)^k\right)=o(1).
+\]
+Choose $k$ sufficiently large for the fixed $K,U,\epsilon$. No uniform choice over different intervals is needed.
+\end{proof}
+
+\section{Assembly of the chain}
+Write the desired set on $\I$ as $(\bigcup_n F_n)\cap(\bigcap_n G_n)$ with $F_n$ relatively closed and increasing, $G_n$ relatively open and decreasing, by taking successive finite unions and intersections. All indices start at one.
+
+For each open $O\subset\I$ we use a countable cover by compact intervals $K_j$ inside open intervals $U_j\subset O$, with each point of $O$ in only finitely many $U_j$. Indeed, map each component of $O$ homeomorphically to $\mathbb R$ and pull back $[i,i+1]\subset(i-1,i+2)$ for integers $i$. There are at most countably many components. Empty sets require no lists.
+
+\paragraph{Reflection.}
+For each $n$ apply Lemma~\ref{local}(a) to this cover of $\I\setminus F_n$, with errors $2^{-n-j}$. Every $p\in\I\setminus\bigcup_n F_n$ receives at least one unit of reflection for every $n$. At a point in the union, both sums from these lists are finite. Indeed, for all large $n$ every list is bounded there by its error, and for each earlier $n$ only finitely many finite lists can escape this bound.
+
+\paragraph{Meetings.}
+For each $n$ use Lemma~\ref{local}(b) on the cover of $G_n$ with the same errors. Reflection is summable everywhere. A point of $\bigcap_n G_n$ receives at least one unit of meetings for every $n$. At any other interior point the meeting sum from these lists is finite, by the same finite-exception argument. Both families have summable contributions of both kinds at $1/2$, which lies outside all $U_j$.
+
+\paragraph{The endpoint.}
+For each sufficiently large even $L$, add one stack of $N_L$ rows of length $L$, where $N_L$ is $2^L A_L$ rounded up to an even integer. Use natural logarithms and choose
+\[
+ A_L=\begin{cases}
+ \log L+2\log\log L,&1/2\ \text{is wanted},\\
+ 1,&1/2\ \text{is excluded}.
+ \end{cases}
+\]
+At $p=1/2$ there are no crossings and $h_L=2^{-L}$. Consequently
+\[
+ v_T=Q=(1-2^{-L})^{N_L}\sim e^{-A_L},\qquad
+ m_T=Q\,\frac{N_L2^{-L}}{1-2^{-L}}\sim A_L e^{-A_L}.
+\]
+The equivalence uses $A_L2^{-L}\to0$. In the first case the reflection series converges like $\sum 1/(L\log^2 L)$ and the meeting series diverges like $\sum 1/(L\log L)$, still over even indices. In the second case reflection stays bounded away from zero.
+
+For every fixed $p\in\I$, \eqref{row} gives $h_L\ge(1-p)^L/2$ and $h_L\to0$. Hence $y_L=N_L h_L\ge[2(1-p)]^L/2$ eventually. By \eqref{stack} the sum $v_T+m_T$ is at most $(2+2y_L)e^{-y_L}$ for large $L$, summable since $2(1-p)>1$.
+
+\paragraph{Conclusion.}
+Enumerate the countably many blocks of all three families in any order, keeping repetitions. The sums have nonnegative terms, so their convergence is independent of that order. For $p\in\I\setminus F$ the reflection sum diverges. For $p\in\I\cap(F\setminus G)$ both sums are finite. For $p\in\I\cap F\cap G$ the reflection sum converges and the meeting sum diverges. Each reflection probability is strictly less than one. The separate endpoint calculation completes the application of \eqref{criterion} and the proof of Theorem~\ref{main}. \hfill$\square$
+
+\paragraph{A graph for the whole interval.}
+For clarity, the universal example needs no reflection lists. At stage $n$ use just one list of type (b) with
+\[
+ K_n=[1/(8n),1/2-1/(8n)],\qquad U=\I,\qquad \epsilon=2^{-n}.
+\]
+Append the endpoint stack for $L=2n+4$ with the first choice of $A_L$. Every interior parameter belongs to all sufficiently late $K_n$. Thus the meeting sum diverges there and the endpoint stacks supply the missing divergence at $1/2$. This gives one deterministic graph, with the probability statement understood separately for each $p$.
+
+\clearpage
+\small
+\section*{Supplementary check of the finite formulas}
+The accompanying \texttt{check.py} builds the port connections explicitly. For each assignment it follows the strand from the northwest exit and, in a transmitting configuration, the strand from the southwest exit. Intersecting their vertex sets tests for a meeting without using the row reduction. The counts are grouped by the number $s$ of crossings, so that each assignment on $n$ vertices contributes $p^{n-s}(1-2p)^s$.
+
+For the tested rows and stacks the program checks the identities
+\[
+ \Prb(H)=1-Q,\qquad
+ v_T=\tfrac12\left(Q+\prod_i(v_i-x_i)\right),\qquad
+ m_T=\sum_i u_i\prod_{j\ne i}(1-u_j)+Q-v_T.
+\]
+The last term counts pattern $X$, where the two strands necessarily meet because their endpoints alternate around the disc. Each side is a polynomial of degree at most $n$. Evaluation at the $n+1$ distinct rational points $j/(2n+2)$, $1\le j\le n+1$, therefore checks the identities for the entire parameter interval for each tested diagram.
+
+The test covers eight single rows of lengths one through eight and nine stacks, including the two different orders $(1,1,2,2)$ and $(1,2,1,2)$. All $149\,169$ assignments across these diagrams were enumerated. The complete list is in \texttt{check\_output.txt}.
+
+A second implementation, \texttt{audit.cjs}, computes the connected components of paired half-edges. Giving each mirror weight one and each crossing weight $z$, it compares integer coefficients of the polynomials for $H,V,X$ and transmission with a meeting. It checks every ordered composition of $n$ into row lengths for $1\le n\le9$, giving 511 diagrams and $6\,046\,617$ configurations. For each vertex in each transmitting configuration it also tests whether an allowed change turns transmission into reflection. For configurations without crossings the test is repeated with only mirror replacements allowed. All comparisons agreed. These finite checks supplement the proof.
+
+\paragraph{Disclosure.}
+OpenAI Codex (GPT-6) was used to develop the construction and proofs, prepare the manuscript, implement the checks and review the arguments in separate agent sessions. The manuscript is a preprint and has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Z} M.~P.~W. Zerner, \emph{Infinite light rays and infinite clusters with infinitely many pivots}, 2026. \href{https://arxiv.org/abs/2610.12460}{arXiv:2610.12460}.
+\bibitem{Pei} Y.~R. Pei, \emph{Plane graphs that are fragile for mirrors at every $p$ below $1/2$}, version 2, 9 December 2026. \href{https://doi.org/10.5281/zenodo.25008979}{doi:10.5281/zenodo.25008979}.
+\bibitem{Issue} Y.~R. Pei, solution submission for PC-2569, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/7139}{Physics Commons issue 7139}.
+\bibitem{PC} OpenRSI Foundation, \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-2569}{Physics Commons, problem PC-2569}.
+\bibitem{Commons} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors, \emph{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents}, Zenodo, 2026. \href{https://github.com/OpenRSI-Foundation/physics-commons}{Project and citation record}.
+\end{thebibliography}
+\end{document}
