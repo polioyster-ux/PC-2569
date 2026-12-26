@@ -1,0 +1,49 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-2569",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "Codex desktop",
+  "started": "2026-12-25T08:11:21Z",
+  "ended": "2026-12-25T20:53:28Z",
+  "events": 235,
+  "events_with_time": 235,
+  "complete": false,
+  "kind": "session",
+  "unreadable_lines": 0,
+  "sources": [
+    {
+      "file": "main-20261225.jsonl",
+      "sha256": "ba37a5768882f0650887fb31e74a7478578aa3d206d483a52731b799c9561a8f",
+      "records": 898
+    },
+    {
+      "file": "estimates-20261225.jsonl",
+      "sha256": "9423f5231dcc52f2a30f75acaf18242786bdffce80d1bf6916c83400ade1480d",
+      "records": 274
+    },
+    {
+      "file": "chain-20261225.jsonl",
+      "sha256": "0b8f185681fd7f6eafb172838f67e53c3b886369efe9912c6ffba9f43cef60be",
+      "records": 279
+    },
+    {
+      "file": "priority-20261225.jsonl",
+      "sha256": "c3958725cac012ed020c8ef65c4bd5e3fbf313639034a512f15c819e6b6ee590",
+      "records": 331
+    }
+  ],
+  "removed": {
+    "local path": 20,
+    "process": 28,
+    "web session id": 9,
+    "control character": 2
+  },
+  "omitted": [
+    "Selected public research events from four Codex sessions, 25 December 2026 UTC. Source aliases refer to the original byte prefixes through that UTC date, including unexported records. No original session files included.",
+    "Private internal content, instructions, environment metadata, duplicate inherited history, agent routing, unrelated setup, administrative exchanges, authentication, publishing and subsequent correspondence excluded.",
+    "Two user messages clipped to research instructions. Tool outputs shortened where marked, especially third-party documents and listings. Binary images and empty responses omitted. Some tool requests did not run. Text is preserved in the original languages. Identifiers replaced or remapped locally.",
+    "UTC timestamps reduced to whole seconds. A custom allowlist selected event fields. The official pc_trace.py was used for redaction and validation. This is a partial export, not a reconstruction."
+  ]
+}
