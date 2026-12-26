@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and indicate the version used."
+type: article
+title: "A Complete Classification of Fragility Sets for Plane Mirror Graphs"
+version: "2"
+authors:
+  - family-names: Polikarpova
+    given-names: Nataliya
+    affiliation: "Faculty of Physics, M.V. Lomonosov Moscow State University"
+    orcid: "https://orcid.org/0009-0001-4898-207X"
+url: "https://github.com/polioyster-ux/PC-2569"

@@ -12,3 +12,9 @@
 - Combined the two proofs with the constructive argument. Clarified the even multiplicities, the choice of k before deleting a factor, and the separate fixed-parameter quantifiers. Used Tectonic to build Article.tex. Repeated python -I check.py and node audit.cjs and compared both outputs with the archived runs.
 
 This is a research log. It does not contain a session export.
+
+## Version 2, 26 December 2026
+- Used the first public version at commit 253fb61f2f792af3a08a97b60d17b74a529e9031 as the base. Retained its direct proof with ordinary rows. The revision distinguishes positive survival from positive survival with finitely many pivots. Added the endpoint choice 2 log L, giving two convergent series.
+- Reran python -I check.py and node audit.cjs. Both outputs matched the first version line by line.
+- Inserted a separate octahedron with one edge deleted on every old edge. Finite path decomposition gives unconditional terminal connectivity, even following any single change. Ran python -I octahedron.py over 729 assignments. All connected the two free ends.
+- Built Article.tex with Tectonic and inspected the eight rendered pages. This log summarizes the work and is not a session export.

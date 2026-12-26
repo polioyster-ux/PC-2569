@@ -1,0 +1,2 @@
+Exit 6 to exit 7 in all 729 assignments.
+Length including the two external edges [(4, 54), (5, 45), (6, 30), (7, 44), (8, 28), (9, 60), (10, 96), (13, 372)]

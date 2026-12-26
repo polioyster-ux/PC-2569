@@ -14,11 +14,11 @@
 \author{Nataliya Polikarpova\\[4pt]
 \small Faculty of Physics, M.V. Lomonosov Moscow State University\\
 \small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
-\date{25 December 2026}
+\date{Preprint, version 2 \quad 26 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-In the symmetric mirror model, each of two possible mirrors has probability $p$ and a crossing has probability $1-2p$. A graph is fragile at $p$ if a fixed edge has positive probability of lying on an infinite trajectory and, conditional on this event, infinitely many individual changes can make the trajectory finite. We prove that the sets of such parameters are exactly the intersections of an $F_\sigma$ set and a $G_\delta$ set in $(0,1/2]$. Finite exploration gives necessity on every admissible plane graph. For sufficiency we construct chains of finite tangles using rows of at most two lengths per block. In particular, one graph is fragile precisely at rational parameters, and another is fragile throughout $(0,1/2]$.
+In the symmetric mirror model, each of two possible mirrors has probability $p$ and a crossing has probability $1-2p$. A graph is fragile at $p$ if a fixed edge has positive probability of lying on an infinite trajectory and, conditional on this event, infinitely many individual changes can make the trajectory finite. We prove that the sets of such parameters are exactly the intersections of an $F_\sigma$ set and a $G_\delta$ set in $(0,1/2]$. More precisely, the parameter sets for positive survival probability and for positive probability of survival with finitely many pivots can be any nested pair of $F_\sigma$ sets. Finite exploration gives necessity on every admissible plane graph. For sufficiency we construct chains of finite tangles using rows of at most two lengths per block. Replacing edges by two-terminal octahedral graphs preserves the parameter sets and gives simple plane graphs. In particular, one graph is fragile precisely at rational parameters, and another is fragile throughout $(0,1/2]$.
 \end{abstract}
 
 \section{The mirror model and the classification}
@@ -26,9 +26,20 @@ Let $M$ be a connected 4-regular multigraph embedded in the plane so that every 
 
 The graph is \emph{$p$-fragile} if $\Prb(I_e)>0$ and, conditionally on $I_e$, almost surely there are infinitely many pivotal vertices. By Zerner \cite[Proposition 12]{Z}, this condition is independent of the choice of $e$. Write $\mathcal F(M)$ for the set of all such $p$.
 
+For a fixed edge define the two parameter sets
+\[
+ A(M)=\{p\in\D:\Prb(I_e)>0\},\qquad
+ B(M)=\{p\in\D:\Prb(I_e,\ |\Pi_e|<\infty)>0\},
+\]
+where $\Pi_e$ denotes the set of pivotal vertices on $I_e$. Thus $B(M)\subseteq A(M)$ and $\mathcal F(M)=A(M)\setminus B(M)$. By the same proposition both sets are independent of $e$.
+
 \begin{theorem}\label{main}
-A set $S\subseteq\D$ equals $\mathcal F(M)$ for some graph as above if and only if $S=F\cap G$, where $F$ is a countable union of relatively closed sets in $\D$ and $G$ is a countable intersection of relatively open sets in $\D$. Every such $S$ can be realized by a chain of finite tangles. Each tangle can be a stack of rows of at most two different lengths.
+For every such $M$, both $A(M)$ and $B(M)$ are relatively $F_\sigma$. Conversely, for any relatively $F_\sigma$ sets $B\subseteq A\subseteq\D$, a single graph $M$ realizes $A(M)=A$ and $B(M)=B$.
+
+In particular, a set $S\subseteq\D$ equals $\mathcal F(M)$ for some graph as above if and only if $S=F\cap G$, where $F$ is a countable union of relatively closed sets in $\D$ and $G$ is a countable intersection of relatively open sets in $\D$. Every such pair $(A,B)$ can be realized by a chain of finite tangles. Each tangle can be a stack of rows of at most two different lengths. The same pairs can also be realized by simple plane four-regular graphs.
 \end{theorem}
+
+For the last assertion about $\mathcal F(M)$, take $A=F$ and $B=F\cap(\D\setminus G)$, using closure of $F_\sigma$ under finite intersections. The pair statement distinguishes two ways in which fragility can fail. The trajectory may have zero probability of survival, or it may survive with finitely many pivots with positive probability.
 
 Zerner \cite[p.~10]{Z} asked whether a single graph could be fragile at two different parameters. This question is Physics Commons PC-2569 \cite{PC,Commons}. Pei \cite{Pei,Issue} answered it affirmatively. His Theorems 1.2, 1.4 and 1.5 give, among other examples, $(0,1/2)$, the pair $\{3/10,1/2\}$ and every pair in the open interval. His Proposition 8.3 proves the necessary condition for chains and discusses trees of tangles.
 
@@ -51,7 +62,7 @@ Both finite events depend only on choices in a finite graph ball. Their probabil
  \ \cap\
  \left(\bigcap_{k\ge0}\bigcap_{r\ge1}\{p:b_k(p)<1/r\}\right).
 \]
-The first factor is a countable union of closed sets and the second a countable intersection of open sets, all relative to $\D$. This proves necessity. \hfill$\square$
+The first factor is $A(M)$ and the complement of the second is $B(M)$. Each of these two sets is a countable union of relatively closed sets. This proves necessity. \hfill$\square$
 
 \subsection{Allowed replacements}
 One can bypass the identification of meetings with pivots. For each $n$ inspect all vertices within graph distance $n$ of either endpoint of $e$. For each inspected vertex separately, try each replacement of positive probability and test whether the modified trajectory returns to $e$ within $n$ steps. Count each vertex at most once. Let $D_{n,k}(p)$ be the event that $A_n$ holds and this count is at most $k$.
@@ -60,7 +71,6 @@ For fixed $p$ these events decrease with $n$. On $I_e$ every pivotal vertex has 
 
 The decreasing limit is again upper semicontinuous. Substituting these limiting probabilities for $b_k$ in the formula for $\mathcal F(M)$ gives the same conclusion directly from pivotality. \hfill$\square$
 
-\clearpage
 \section{Two series for a chain}
 A tangle is a connected finite plane diagram in a disc, with four exits in cyclic order NW, NE, SE, SW and all internal vertices of degree four. Its two exit strands induce a pairing. Denote by $H$ the two horizontal pairs, by $V$ the two vertical pairs and by $X$ the diagonal pairs. For a tangle $T$ let
 \[
@@ -76,7 +86,7 @@ The chain criterion of Pei \cite[Lemma 5.1]{Pei} is
 \end{equation}
 Indeed, the two halves from $e$ continue forever precisely when no block reflects them, with probability $\prod_i(1-v_{T_i})$. On this event the pivotal vertices are precisely the meetings of the two halves, by Zerner \cite[Lemma 11]{Z}, also at $p=1/2$. Each block is finite. The meeting events defining $m_{T_i}$ are independent before conditioning, so Borel--Cantelli gives the last test on the positive-probability survival event. This proves \eqref{criterion} using the one-edge criterion above.
 
-We will construct two families of blocks. The first makes the reflection series diverge outside $F$. The second makes the meeting series diverge on $G$ at a summable cost in reflections. A third family controls the endpoint $1/2$ independently.
+If survival has positive probability and $\sum_i m_{T_i}<\infty$, the same argument gives finitely many pivots almost surely on survival. Hence this case gives membership in $B(M)$. In the interior, the first family of blocks will force zero survival probability outside $A$. The second will supply infinitely many meetings on $A\setminus B$ at a summable cost in reflections. A third family controls the endpoint independently.
 
 \subsection*{Rows and stacks}
 Figure~\ref{diagram} shows the local pairings and one example of a stack.
@@ -189,7 +199,7 @@ Choose $k$ sufficiently large for the fixed $K,U,\epsilon$. No uniform choice ov
 \end{proof}
 
 \section{Assembly of the chain}
-Write the desired set on $\I$ as $(\bigcup_n F_n)\cap(\bigcap_n G_n)$ with $F_n$ relatively closed and increasing, $G_n$ relatively open and decreasing, by taking successive finite unions and intersections. All indices start at one.
+Given relatively $F_\sigma$ sets $B\subseteq A\subseteq\D$, write $A\cap\I=\bigcup_n F_n$ and $\I\setminus B=\bigcap_n G_n$ with $F_n$ relatively closed and increasing, $G_n$ relatively open and decreasing, by taking successive finite unions and intersections. All indices start at one.
 
 For each open $O\subset\I$ we use a countable cover by compact intervals $K_j$ inside open intervals $U_j\subset O$, with each point of $O$ in only finitely many $U_j$. Indeed, map each component of $O$ homeomorphically to $\mathbb R$ and pull back $[i,i+1]\subset(i-1,i+2)$ for integers $i$. There are at most countably many components. Empty sets require no lists.
 
@@ -203,8 +213,9 @@ For each $n$ use Lemma~\ref{local}(b) on the cover of $G_n$ with the same errors
 For each sufficiently large even $L$, add one stack of $N_L$ rows of length $L$, where $N_L$ is $2^L A_L$ rounded up to an even integer. Use natural logarithms and choose
 \[
  A_L=\begin{cases}
- \log L+2\log\log L,&1/2\ \text{is wanted},\\
- 1,&1/2\ \text{is excluded}.
+ \log L+2\log\log L,&1/2\in A\setminus B,\\
+ 2\log L,&1/2\in B,\\
+ 1,&1/2\notin A.
  \end{cases}
 \]
 At $p=1/2$ there are no crossings and $h_L=2^{-L}$. Consequently
@@ -212,12 +223,12 @@ At $p=1/2$ there are no crossings and $h_L=2^{-L}$. Consequently
  v_T=Q=(1-2^{-L})^{N_L}\sim e^{-A_L},\qquad
  m_T=Q\,\frac{N_L2^{-L}}{1-2^{-L}}\sim A_L e^{-A_L}.
 \]
-The equivalence uses $A_L2^{-L}\to0$. In the first case the reflection series converges like $\sum 1/(L\log^2 L)$ and the meeting series diverges like $\sum 1/(L\log L)$, still over even indices. In the second case reflection stays bounded away from zero.
+The equivalence uses $A_L2^{-L}\to0$. In the first case the reflection series converges like $\sum 1/(L\log^2 L)$ and the meeting series diverges like $\sum 1/(L\log L)$, still over even indices. In the second case reflection and meetings have respective orders $L^{-2}$ and $L^{-2}\log L$, so both series converge. In the third case reflection tends to $e^{-1}$ and the survival probability vanishes.
 
 For every fixed $p\in\I$, \eqref{row} gives $h_L\ge(1-p)^L/2$ and $h_L\to0$. Hence $y_L=N_L h_L\ge[2(1-p)]^L/2$ eventually. By \eqref{stack} the sum $v_T+m_T$ is at most $(2+2y_L)e^{-y_L}$ for large $L$, summable since $2(1-p)>1$.
 
 \paragraph{Conclusion.}
-Enumerate the countably many blocks of all three families in any order, keeping repetitions. The sums have nonnegative terms, so their convergence is independent of that order. For $p\in\I\setminus F$ the reflection sum diverges. For $p\in\I\cap(F\setminus G)$ both sums are finite. For $p\in\I\cap F\cap G$ the reflection sum converges and the meeting sum diverges. Each reflection probability is strictly less than one. The separate endpoint calculation completes the application of \eqref{criterion} and the proof of Theorem~\ref{main}. \hfill$\square$
+Enumerate the countably many blocks of all three families in any order, keeping repetitions. The sums have nonnegative terms, so their convergence is independent of that order. For $p\in\I\setminus A$ the reflection sum diverges. For $p\in\I\cap B$ both sums are finite. For $p\in\I\cap(A\setminus B)$ the reflection sum converges and the meeting sum diverges. Each reflection probability is strictly less than one. The separate endpoint calculation completes the application of \eqref{criterion} and proves realization by chains. \hfill$\square$
 
 \paragraph{A graph for the whole interval.}
 For clarity, the universal example needs no reflection lists. At stage $n$ use just one list of type (b) with
@@ -226,7 +237,17 @@ For clarity, the universal example needs no reflection lists. At stage $n$ use j
 \]
 Append the endpoint stack for $L=2n+4$ with the first choice of $A_L$. Every interior parameter belongs to all sufficiently late $K_n$. Thus the meeting sum diverges there and the endpoint stacks supply the missing divergence at $1/2$. This gives one deterministic graph, with the probability statement understood separately for each $p$.
 
-\clearpage
+\section{Realization without loops or parallel edges}\label{simple}
+A finite replacement removes all loops and parallel edges while preserving the original process as observed on the old edges. In particular it preserves the two sets in Theorem~\ref{main}.
+
+Take the octahedral graph $K_{2,2,2}$ in its plane embedding and delete an edge $ab$. Its ends have degree three and are incident to a common face. Choose that face as the outside and add one free end at each of $a,b$. This gives a connected two-terminal piece with six internal vertices of degree four.
+
+For each edge $uv$ in the chain, insert a fresh piece in a small disc in the interior of the edge, attaching the terminals to $u$ and $v$ along the old edge. Even when $u=v$, the two neighbours $a,b$ are distinct. Different copies have disjoint vertex sets, there are no old-to-old edges left, and the resulting graph is simple and four-regular. Use disjoint discs of radius at most one, each meeting the original drawing only along a subarc of its chosen edge. Such discs exist for our locally finite piecewise linear drawing. Any disc meeting a compact set has its centre in the closed unit neighbourhood of that set, which meets only finitely many old edges. Thus the new drawing is locally finite as well.
+
+Fix all pairings, including those in the inserted pieces. Splitting each internal vertex of a piece into its two prescribed pairs leaves two vertices of degree one at the free ends and all others of degree two. The two free ends must therefore be joined by a path. All remaining components are cycles. This conclusion holds for every pairing assignment, even after changing any one internal pairing.
+
+Couple the two models by retaining the old pairings, with their cyclic orders unchanged, and sampling the new ones independently. For a fixed old edge $e$ choose either of its two attachment edges $e'$. The trajectory through $e'$ projects to the trajectory through $e$ by contracting each terminal path to its original edge. Finiteness is equivalent since each replacement is finite. The same statement holds after every allowed change at an old vertex, so the sets of old pivotal vertices agree exactly. No inserted vertex can be pivotal for the survival of $e'$, since no internal change can break terminal connectivity. Thus even the joint law of survival and the number of pivots on survival is preserved. This proves the simple graph assertion. \hfill$\square$
+
 \small
 \section*{Supplementary check of the finite formulas}
 The accompanying \texttt{check.py} builds the port connections explicitly. For each assignment it follows the strand from the northwest exit and, in a transmitting configuration, the strand from the southwest exit. Intersecting their vertex sets tests for a meeting without using the row reduction. The counts are grouped by the number $s$ of crossings, so that each assignment on $n$ vertices contributes $p^{n-s}(1-2p)^s$.
@@ -241,10 +262,13 @@ The last term counts pattern $X$, where the two strands necessarily meet because
 
 The test covers eight single rows of lengths one through eight and nine stacks, including the two different orders $(1,1,2,2)$ and $(1,2,1,2)$. All $149\,169$ assignments across these diagrams were enumerated. The complete list is in \texttt{check\_output.txt}.
 
-A second implementation, \texttt{audit.cjs}, computes the connected components of paired half-edges. Giving each mirror weight one and each crossing weight $z$, it compares integer coefficients of the polynomials for $H,V,X$ and transmission with a meeting. It checks every ordered composition of $n$ into row lengths for $1\le n\le9$, giving 511 diagrams and $6\,046\,617$ configurations. For each vertex in each transmitting configuration it also tests whether an allowed change turns transmission into reflection. For configurations without crossings the test is repeated with only mirror replacements allowed. All comparisons agreed. These finite checks supplement the proof.
+A second implementation, \texttt{audit.cjs}, computes the connected components of paired half-edges. Giving each mirror weight one and each crossing weight $z$, it compares integer coefficients of the polynomials for $H,V,X$ and transmission with a meeting. It checks every ordered composition of $n$ into row lengths for $1\le n\le9$, giving 511 diagrams and $6\,046\,617$ configurations. For each vertex in each transmitting configuration it also tests whether an allowed change turns transmission into reflection. For configurations without crossings the test is repeated with only mirror replacements allowed. All comparisons agreed. The script \texttt{octahedron.py} checks terminal connectivity for all $3^6=729$ assignments in Section~\ref{simple}. These finite checks supplement the proof.
+
+\paragraph{Version history.}
+The \href{https://github.com/polioyster-ux/PC-2569/tree/253fb61f2f792af3a08a97b60d17b74a529e9031}{first version} (25 December 2026) classified $\mathcal F(M)$. This revision states simultaneous realization of $A(M)$ and $B(M)$ and supplies the third endpoint regime. It also proves realization by simple graphs. The finite stack identities are unchanged.
 
 \paragraph{Disclosure.}
-OpenAI Codex (GPT-6) was used to develop the construction and proofs, prepare the manuscript, implement the checks and review the arguments in separate agent sessions. The manuscript is a preprint and has not undergone external peer review.
+OpenAI Codex (GPT-6) was used to develop the construction and proofs, prepare the manuscript, implement the checks and review the arguments in separate agent sessions. Codex also drafted the revision and reran both original checks. The manuscript is a preprint and has not undergone external peer review.
 
 \begin{thebibliography}{9}
 \bibitem{Z} M.~P.~W. Zerner, \emph{Infinite light rays and infinite clusters with infinitely many pivots}, 2026. \href{https://arxiv.org/abs/2610.12460}{arXiv:2610.12460}.
